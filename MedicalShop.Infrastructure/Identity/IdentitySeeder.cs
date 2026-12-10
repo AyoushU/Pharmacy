@@ -41,9 +41,39 @@ namespace MedicalShop.Infrastructure.Identity
                     "Admin credentials are not configured.");
             }
 
-            var admin = await userManager.FindByEmailAsync(email);
+            // Find existing admin using old email
+            var admin = await userManager.FindByEmailAsync(
+                "admin@test.com");
 
-            if (admin == null)
+            if (admin != null)
+            {
+                admin.Email = email;
+                admin.UserName = email;
+                admin.FullName = "System Admin";
+
+                var updateResult = await userManager.UpdateAsync(admin);
+
+                if (!updateResult.Succeeded)
+                {
+                    throw new InvalidOperationException(
+                        string.Join(", ",
+                            updateResult.Errors.Select(x => x.Description)));
+                }
+
+                // Reset password
+                var token = await userManager.GeneratePasswordResetTokenAsync(admin);
+
+                var passwordResult = await userManager.ResetPasswordAsync(
+                    admin, token, password);
+
+                if (!passwordResult.Succeeded)
+                {
+                    throw new InvalidOperationException(
+                        string.Join(", ",
+                            passwordResult.Errors.Select(x => x.Description)));
+                }
+            }
+            else
             {
                 admin = new ApplicationUser
                 {
@@ -54,8 +84,7 @@ namespace MedicalShop.Infrastructure.Identity
                     IsActive = true
                 };
 
-                var result = await userManager.CreateAsync(
-                    admin, password);
+                var result = await userManager.CreateAsync(admin, password);
 
                 if (!result.Succeeded)
                 {
@@ -63,11 +92,6 @@ namespace MedicalShop.Infrastructure.Identity
                         string.Join(", ",
                             result.Errors.Select(x => x.Description)));
                 }
-            }
-
-            if (!await userManager.IsInRoleAsync(admin, "Admin"))
-            {
-                await userManager.AddToRoleAsync(admin, "Admin");
             }
         }
     }

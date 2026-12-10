@@ -45,12 +45,9 @@ namespace MedicalShop.Application.Services
             }).ToList();
         }
 
-        public async Task<int> CreateAsync(
-            CreateCategoryDto dto)
+        public async Task<int> CreateAsync(CreateCategoryDto dto)
         {
-            var exists =
-                await _categoryRepository
-                    .ExistsAsync(dto.CategoryName);
+            var exists =  await _categoryRepository.ExistsAsync(dto.CategoryName);
 
             if (exists)
             {

@@ -2,9 +2,6 @@
 using MedicalShop.Domain.Entities;
 using MedicalShop.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace MedicalShop.Infrastructure.Persistence.Repositories
 {
@@ -20,10 +17,29 @@ namespace MedicalShop.Infrastructure.Persistence.Repositories
 
         public async Task<List<Product>> GetAllAsync()
         {
-            return await _context.Products
+            var products = await _context.Products
+                         .Include(x => x.Category)
+                         .OrderBy(x => x.ProductId)
+                         .ToListAsync();
+
+            return products;
+
+        }
+        public async Task<(List<Product> Products, int TotalRecords)> GetPagedAsync(int pageNumber, int pageSize)
+        {
+            var query = _context.Products
+                .AsNoTracking();
+
+            var totalRecords = await query.CountAsync();
+
+            var products = await query
                 .Include(x => x.Category)
-                .OrderByDescending(x => x.ProductId)
+                .OrderBy(x => x.ProductId)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync();
+
+            return (products, totalRecords);
         }
 
         public async Task<Product?> GetByIdAsync(int id)

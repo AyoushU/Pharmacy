@@ -76,6 +76,7 @@ namespace MedicalShop.Web.Controllers
 
             var dto = new CreatePurchaseDto
             {
+                
                 SupplierId = model.SupplierId,
                 PurchaseDate = model.PurchaseDate,
                 InvoiceNumber = model.InvoiceNumber,

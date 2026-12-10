@@ -3,6 +3,7 @@ namespace MedicalShop.Application.DTOs.Sale
 {
     public class CreateSaleDto
     {
+        public int FinancialYearId { get; set; }
         public int? CustomerId { get; set; }
 
         public string PaymentMethod { get; set; } = "Cash";

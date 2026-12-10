@@ -1,99 +1,128 @@
 ﻿@model MedicalShop.Web.ViewModels.Dashboard.DashboardViewModel
+
 @{
     ViewData["Title"] = "Dashboard";
 }
 
-<div class="container-fluid py-3 dashboard-page">
+<div class="container-fluid dashboard-page">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header d-flex justify-content-between align-items-center">
         <div>
-            <h3 class="fw-bold mb-1">Dashboard</h3>
-            <p class="text-muted mb-0">Welcome to Medical Shop ERP</p>
+            <h3>Dashboard</h3>
+            <p class="mb-0">Welcome to Medical Shop ERP</p>
         </div>
-        <span class="text-muted">@DateTime.Now.ToString("dd MMM yyyy")</span>
+
+        <div class="dashboard-date">
+            <span class="date-label">Today</span>
+            <span class="date-value">@DateTime.Now.ToString("dd MMM yyyy")</span>
+        </div>
     </div>
 
     <!-- Summary Cards -->
-    <!-- Summary Cards -->
-    <div class="row g-3 mb-4 dashboard-stats">
+    <div class="row g-3 dashboard-stats">
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm dashboard-stat-card sales-card">
+            <div class="card dashboard-stat-card sales-card">
                 <div class="card-body">
-                    <p class="text-muted mb-2">Today's Sales</p>
-                    <h3 class="fw-bold text-success">
+                    <div class="stat-top">
+                        <span class="stat-label">Today's Sales</span>
+                        <span class="stat-icon sales-icon">₹</span>
+                    </div>
+                    <h3>
                         @Model.TodaySales.ToString("C", new System.Globalization.CultureInfo("en-IN"))
                     </h3>
-                    <small class="text-muted">Total sales today</small>
+                    <small>Total sales today</small>
                 </div>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm dashboard-stat-card products-card">
+            <div class="card dashboard-stat-card products-card">
                 <div class="card-body">
-                    <p class="text-muted mb-2">Total Products</p>
-                    <h3 class="fw-bold">@Model.TotalProducts</h3>
-                    <small class="text-muted">Available products</small>
+                    <div class="stat-top">
+                        <span class="stat-label">Total Products</span>
+                        <span class="stat-icon products-icon">P</span>
+                    </div>
+                    <h3>@Model.TotalProducts</h3>
+                    <small>Available products</small>
                 </div>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm dashboard-stat-card stock-card">
+            <div class="card dashboard-stat-card stock-card">
                 <div class="card-body">
-                    <p class="text-muted mb-2">Low Stock</p>
-                    <h3 class="fw-bold text-warning">@Model.LowStockCount</h3>
-                    <small class="text-muted">Products need restocking</small>
+                    <div class="stat-top">
+                        <span class="stat-label">Low Stock</span>
+                        <span class="stat-icon stock-icon">!</span>
+                    </div>
+                    <h3>@Model.LowStockCount</h3>
+                    <small>Products need restocking</small>
                 </div>
             </div>
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm dashboard-stat-card expiry-card">
+            <div class="card dashboard-stat-card expiry-card">
                 <div class="card-body">
-                    <p class="text-muted mb-2">Near Expiry</p>
-                    <h3 class="fw-bold text-danger">@Model.NearExpiryCount</h3>
-                    <small class="text-muted">Batches nearing expiry</small>
+                    <div class="stat-top">
+                        <span class="stat-label">Near Expiry</span>
+                        <span class="stat-icon expiry-icon">⌛</span>
+                    </div>
+                    <h3>@Model.NearExpiryCount</h3>
+                    <small>Batches nearing expiry</small>
                 </div>
             </div>
         </div>
 
     </div>
 
-
     <!-- Quick Actions -->
-    <div class="card border-0 shadow-sm mb-4 dashboard-quick-actions">
+    <div class="card dashboard-quick-actions">
         <div class="card-body">
-            <h5 class="fw-bold mb-3">Quick Actions</h5>
+            <div class="section-heading">
+                <div>
+                    <h5>Quick Actions</h5>
+                    <p>Common tasks at your fingertips</p>
+                </div>
+            </div>
 
             <div class="row g-3">
 
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-xl-3">
                     <a asp-controller="Sales" asp-action="Create"
-                       class="btn btn-outline-primary w-100 py-3">
-                        <i class="bi bi-cart-plus me-2"></i> New Sale
+                       class="quick-action-btn action-sale">
+                        <span class="action-icon"><i class="bi bi-cart-plus"></i></span>
+                        <span>New Sale</span>
+                        <i class="bi bi-arrow-up-right action-arrow"></i>
                     </a>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-xl-3">
                     <a asp-controller="Purchase" asp-action="Create"
-                       class="btn btn-outline-success w-100 py-3">
-                        <i class="bi bi-bag-plus me-2"></i> New Purchase
+                       class="quick-action-btn action-purchase">
+                        <span class="action-icon"><i class="bi bi-bag-plus"></i></span>
+                        <span>New Purchase</span>
+                        <i class="bi bi-arrow-up-right action-arrow"></i>
                     </a>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-xl-3">
                     <a asp-controller="Product" asp-action="Index"
-                       class="btn btn-outline-info w-100 py-3">
-                        <i class="bi bi-box-seam me-2"></i> Products
+                       class="quick-action-btn action-product">
+                        <span class="action-icon"><i class="bi bi-box-seam"></i></span>
+                        <span>Products</span>
+                        <i class="bi bi-arrow-up-right action-arrow"></i>
                     </a>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-xl-3">
                     <a asp-controller="Inventory" asp-action="Index"
-                       class="btn btn-outline-warning w-100 py-3">
-                        <i class="bi bi-clipboard-data me-2"></i> Inventory
+                       class="quick-action-btn action-inventory">
+                        <span class="action-icon"><i class="bi bi-clipboard-data"></i></span>
+                        <span>Inventory</span>
+                        <i class="bi bi-arrow-up-right action-arrow"></i>
                     </a>
                 </div>
 
@@ -101,27 +130,47 @@
         </div>
     </div>
 
-    <!-- Dashboard Sections -->
-    <div class="row g-3">
+    <!-- Dashboard Panels -->
+    <div class="row g-3 dashboard-bottom">
 
-        <div class="col-md-6">
-            <div class="card border-0 shadow-sm">
+        <div class="col-12 col-lg-6">
+            <div class="card dashboard-panel">
                 <div class="card-body">
-                    <h5 class="fw-bold mb-3">Recent Sales</h5>
-                    <p class="text-muted mb-0">
-                        Recent sales transactions will appear here.
-                    </p>
+                    <div class="panel-heading">
+                        <div>
+                            <h5>Recent Sales</h5>
+                            <p>Latest sales transactions</p>
+                        </div>
+                        <span class="panel-icon sales-panel-icon">
+                            <i class="bi bi-receipt"></i>
+                        </span>
+                    </div>
+
+                    <div class="empty-state">
+                        <i class="bi bi-receipt"></i>
+                        <p>Recent sales transactions will appear here.</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card border-0 shadow-sm">
+        <div class="col-12 col-lg-6">
+            <div class="card dashboard-panel">
                 <div class="card-body">
-                    <h5 class="fw-bold mb-3">Stock Alerts</h5>
-                    <p class="text-muted mb-0">
-                        Low stock and expiry alerts will appear here.
-                    </p>
+                    <div class="panel-heading">
+                        <div>
+                            <h5>Stock Alerts</h5>
+                            <p>Inventory requiring attention</p>
+                        </div>
+                        <span class="panel-icon stock-panel-icon">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </span>
+                    </div>
+
+                    <div class="empty-state">
+                        <i class="bi bi-shield-check"></i>
+                        <p>Low stock and expiry alerts will appear here.</p>
+                    </div>
                 </div>
             </div>
         </div>

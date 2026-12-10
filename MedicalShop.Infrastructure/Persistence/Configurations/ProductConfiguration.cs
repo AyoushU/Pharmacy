@@ -19,6 +19,9 @@ namespace MedicalShop.Infrastructure.Persistence.Configurations
                 .HasMaxLength(50)
                 .IsRequired();
 
+            builder.Property(x => x.CommodityCode)
+               .HasMaxLength(20);
+
             builder.HasIndex(x => x.ProductCode)
                 .IsUnique();
 

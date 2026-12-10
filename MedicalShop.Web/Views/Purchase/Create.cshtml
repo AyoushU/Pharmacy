@@ -4,7 +4,7 @@
     ViewData["Title"] = "Create Purchase";
 }
 
-<h2>Create Purchase</h2>
+<h5>Create Purchase</h5>
 
 <form asp-action="Create" method="post">
 
@@ -13,7 +13,7 @@
 
     <div class="row mb-3">
 
-        <div class="col-md-4">
+        <div class="col-md-2">
             <label asp-for="SupplierId" class="form-label"></label>
 
             <select asp-for="SupplierId"
@@ -26,7 +26,7 @@
                   class="text-danger"></span>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-2">
             <label asp-for="PurchaseDate" class="form-label"></label>
 
             <input asp-for="PurchaseDate"
@@ -36,7 +36,7 @@
                   class="text-danger"></span>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-2">
             <label asp-for="InvoiceNumber" class="form-label"></label>
 
             <input asp-for="InvoiceNumber"
@@ -45,12 +45,7 @@
             <span asp-validation-for="InvoiceNumber"
                   class="text-danger"></span>
         </div>
-
-    </div>
-
-    <div class="row mb-4">
-
-        <div class="col-md-4">
+        <div class="col-md-2">
             <label asp-for="InvoiceDate" class="form-label"></label>
 
             <input asp-for="InvoiceDate"
@@ -59,12 +54,8 @@
             <span asp-validation-for="InvoiceDate"
                   class="text-danger"></span>
         </div>
-
     </div>
 
-    <hr />
-
-    <h4>Purchase Items</h4>
 
     <div class="table-responsive">
 
@@ -150,59 +141,60 @@
                 </tr>
 
             </tbody>
-
+            <button type="button"
+                    id="addProductBtn"
+                    class="btn btn-success mb-3">
+                + Add Product
+            </button>
         </table>
-        <button type="button"
-                id="addProductBtn"
-                class="btn btn-success mb-3">
-            + Add Product
-        </button>
-    </div>
+     
+        <div class="row mt-3">
 
-    <div class="row mt-3">
+            <div class="col-md-4 offset-md-8">
 
-        <div class="col-md-4 offset-md-8">
+                <div class="col-md-5">
+                    <label asp-for="TotalAmount"
+                           class="form-label"></label>
 
-            <div class="mb-2">
-                <label asp-for="TotalAmount"
-                       class="form-label"></label>
+                    <input asp-for="TotalAmount"
+                           class="form-control"
+                           readonly />
+                </div>
 
-                <input asp-for="TotalAmount"
-                       class="form-control"
-                       readonly />
-            </div>
+                <div class="col-md-5">
+                    <label asp-for="GSTAmount"
+                           class="form-label"></label>
 
-            <div class="mb-2">
-                <label asp-for="GSTAmount"
-                       class="form-label"></label>
+                    <input asp-for="GSTAmount"
+                           class="form-control"
+                           readonly />
+                </div>
 
-                <input asp-for="GSTAmount"
-                       class="form-control"
-                       readonly />
-            </div>
+                <div class="col-md-5">
+                    <label asp-for="NetAmount"
+                           class="form-label"></label>
 
-            <div class="mb-3">
-                <label asp-for="NetAmount"
-                       class="form-label"></label>
+                    <input asp-for="NetAmount"
+                           class="form-control"
+                           readonly />
+                </div>
 
-                <input asp-for="NetAmount"
-                       class="form-control"
-                       readonly />
             </div>
 
         </div>
 
+        <button type="submit"
+                class="btn btn-primary">
+            Save Purchase
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Cancel
+        </a>
     </div>
 
-    <button type="submit"
-            class="btn btn-primary">
-        Save Purchase
-    </button>
-
-    <a asp-action="Index"
-       class="btn btn-secondary">
-        Cancel
-    </a>
+    
 
 </form>
 

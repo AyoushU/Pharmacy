@@ -1,10 +1,11 @@
-﻿using System;
+﻿using MedicalShop.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace MedicalShop.Domain.Entities
 {
-    public class Sale
+    public class Sale 
     {
         public int SaleId { get; private set; }
 
@@ -43,6 +44,7 @@ namespace MedicalShop.Domain.Entities
         }
 
         public Sale(
+     
      string invoiceNumber,
      int? customerId,
      decimal subTotal,
@@ -59,7 +61,7 @@ namespace MedicalShop.Domain.Entities
 
             if (discountAmount > subTotal + gstAmount)
                 throw new ArgumentException("Discount cannot exceed the bill amount.");
-
+           
             InvoiceNumber = invoiceNumber;
             CustomerId = customerId;
             SubTotal = subTotal;

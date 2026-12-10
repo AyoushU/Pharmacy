@@ -19,10 +19,19 @@ namespace MedicalShop.Web.Controllers
             _categoryService = categoryService;
         }
 
-        public async Task<IActionResult> Index()
+        //public async Task<IActionResult> Index()
+        //{
+        //    // new code
+        //    var products = await _productService.GetAllAsync();
+        //    return View(products);
+
+
+        //}
+        public async Task<IActionResult> Index(int pageNumber = 1, int pageSize = 10)
         {
-            // new code
-            var products = await _productService.GetAllAsync();
+            var products = await _productService.GetAllAsync(
+                pageNumber, pageSize);
+
             return View(products);
         }
 
@@ -53,6 +62,7 @@ namespace MedicalShop.Web.Controllers
                 {
                     ProductCode = model.ProductCode,
                     ProductName = model.ProductName,
+                    CommodityCode= model.CommodityCode,
                     CategoryId = model.CategoryId,
                     Manufacturer = model.Manufacturer,
                     BatchNumber = model.BatchNumber,

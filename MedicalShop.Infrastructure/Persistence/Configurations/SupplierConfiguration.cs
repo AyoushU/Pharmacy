@@ -26,6 +26,13 @@ namespace MedicalShop.Infrastructure.Persistence.Configurations
                 .HasMaxLength(150)
                 .IsRequired();
 
+            builder.Property(x => x.GSTIN)
+                .HasMaxLength(15);
+            builder.Property(x => x.State)
+                .HasMaxLength(100);
+            builder.Property(x => x.StateCode)
+                   .HasMaxLength(2);
+
             builder.Property(x => x.ContactPerson)
                 .HasMaxLength(150);
 

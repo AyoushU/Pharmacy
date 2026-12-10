@@ -1,11 +1,12 @@
-﻿using System;
+﻿using MedicalShop.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace MedicalShop.Domain.Entities
 {
 
-    public class Purchase
+    public class Purchase 
     {
         public int PurchaseId { get; private set; }
 
@@ -38,6 +39,7 @@ namespace MedicalShop.Domain.Entities
         }
 
         public Purchase(
+            
             string purchaseNumber,
             int supplierId,
             DateTime purchaseDate,
@@ -48,6 +50,7 @@ namespace MedicalShop.Domain.Entities
             decimal netAmount,
             string status)
         {
+            
             PurchaseNumber = purchaseNumber;
             SupplierId = supplierId;
             PurchaseDate = purchaseDate;

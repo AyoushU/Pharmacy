@@ -14,6 +14,10 @@ namespace MedicalShop.Web.ViewModels.Products
         [StringLength(150)]
         [Display(Name = "Product Name")]
         public string ProductName { get; set; } = string.Empty;
+        [Required]
+        [StringLength(150)]
+        [Display(Name = "HSN No.")]
+        public string CommodityCode { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Please select a category.")]
         [Range(1, int.MaxValue, ErrorMessage = "Please select a category.")]

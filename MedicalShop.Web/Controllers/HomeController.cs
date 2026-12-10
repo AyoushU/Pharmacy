@@ -14,11 +14,15 @@ namespace MedicalShop.Web.Controllers
         {
             _dashboardService = dashboardService;
         }
-      
+
         public async Task<IActionResult> Index()
         {
+            var financialYearId =
+       HttpContext.Session.GetInt32("FinancialYearId");
+
             var data = await _dashboardService
                 .GetDashboardDataAsync();
+
             var model = new DashboardViewModel
             {
                 TodaySales = data.TodaySales,
@@ -27,9 +31,19 @@ namespace MedicalShop.Web.Controllers
                 NearExpiryCount = data.NearExpiryCount
             };
 
+            ViewBag.FinancialYearId = financialYearId;
+
             return View(model);
-            //return View(dashboardData);
         }
+        // public IActionResult Index()
+        // {
+        //     var financialYearId =
+        //HttpContext.Session.GetInt32("FinancialYearId");
+
+        //     ViewBag.FinancialYearId = financialYearId;
+
+        //     return View();
+        // }
         public IActionResult Privacy()
         {
             return View();

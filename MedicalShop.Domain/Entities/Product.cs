@@ -11,6 +11,7 @@ namespace MedicalShop.Domain.Entities
         public int ProductId { get; private set; }
 
         public string ProductCode { get; private set; } = string.Empty;
+        public string? CommodityCode { get; set; }
 
         public string ProductName { get; private set; } = string.Empty;
 
@@ -47,6 +48,7 @@ namespace MedicalShop.Domain.Entities
         public Product(
             string productCode,
             string productName,
+            string commodityCode,
             int categoryId,
             decimal purchasePrice,
             decimal sellingPrice,
@@ -60,6 +62,7 @@ namespace MedicalShop.Domain.Entities
         {
             ProductCode = productCode;
             ProductName = productName;
+            CommodityCode = commodityCode;
             CategoryId = categoryId;
             PurchasePrice = purchasePrice;
             SellingPrice = sellingPrice;
@@ -78,6 +81,7 @@ namespace MedicalShop.Domain.Entities
         public void Update(
             string productCode,
             string productName,
+            string commodityCode,
             int categoryId,
             decimal purchasePrice,
             decimal sellingPrice,
@@ -91,6 +95,7 @@ namespace MedicalShop.Domain.Entities
         {
             ProductCode = productCode;
             ProductName = productName;
+            CommodityCode= commodityCode;
             CategoryId = categoryId;
             PurchasePrice = purchasePrice;
             SellingPrice = sellingPrice;

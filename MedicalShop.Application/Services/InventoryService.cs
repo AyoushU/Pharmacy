@@ -40,6 +40,7 @@ namespace MedicalShop.Application.Services
         }
 
         public async Task AddStockAsync(
+                   
                    int productId,
                   string? batchNumber,
                   DateTime? expiryDate,

@@ -12,10 +12,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddJsonFile(
+    "secret.json",
+    optional: false,
+    reloadOnChange: true);
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException(
         "DefaultConnection was not found.");
+
 // Azure Key Vault - Production Only
 //if (builder.Environment.IsProduction())
 //{
@@ -60,6 +65,8 @@ builder.Services.AddScoped<ISaleReturnService, SaleReturnService>();
 builder.Services.AddScoped<IStockService, StockService>();
 builder.Services.AddScoped<ICustomerPaymentRepository, CustomerPaymentRepository>();
 builder.Services.AddScoped<ICustomerPaymentService, CustomerPaymentService>();
+builder.Services.AddScoped<IFinancialYearService, FinancialYearService>();
+builder.Services.AddScoped<IFinancialRepository, FinancialRepository>();
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
@@ -95,6 +102,7 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(
         new Microsoft.AspNetCore.Mvc.Authorization.AuthorizeFilter());
 });
+builder.Services.AddSession();
 
 var app = builder.Build();
 var emailConfigured = !string.IsNullOrWhiteSpace(
@@ -119,6 +127,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
 

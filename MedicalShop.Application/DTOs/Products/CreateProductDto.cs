@@ -10,6 +10,7 @@ namespace MedicalShop.Application.DTOs.Products
         public string ProductCode { get; set; } = string.Empty;
 
         public string ProductName { get; set; } = string.Empty;
+        public string CommodityCode { get; set; } = string.Empty;
 
         public int CategoryId { get; set; }
 

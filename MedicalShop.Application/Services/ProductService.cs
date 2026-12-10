@@ -1,9 +1,8 @@
 ﻿using MedicalShop.Application.DTOs.Products;
 using MedicalShop.Application.Interfaces;
+using MedicalShop.Domain.Common;
 using MedicalShop.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace MedicalShop.Application.Services
 {
@@ -27,6 +26,7 @@ namespace MedicalShop.Application.Services
                 ProductId = x.ProductId,
                 ProductCode = x.ProductCode,
                 ProductName = x.ProductName,
+                CommodityCode = x.CommodityCode,
                 CategoryId = x.CategoryId,
                 CategoryName = x.Category.CategoryName,
                 Manufacturer = x.Manufacturer,
@@ -42,6 +42,41 @@ namespace MedicalShop.Application.Services
             }).ToList();
         }
 
+
+        public async Task<PagedResult<ProductDto>> GetAllAsync(int pageNumber, int pageSize)
+        {
+            var result = await _productRepository.GetPagedAsync(pageNumber, pageSize);
+
+            var productDtos = result.Products.Select(x => new ProductDto
+            {
+                ProductId = x.ProductId,
+                ProductCode = x.ProductCode,
+                ProductName = x.ProductName,
+                CommodityCode = x.CommodityCode,
+                CategoryId = x.CategoryId,
+                CategoryName = x.Category.CategoryName,
+                Manufacturer = x.Manufacturer,
+                BatchNumber = x.BatchNumber,
+                PurchasePrice = x.PurchasePrice,
+                SellingPrice = x.SellingPrice,
+                GSTPercentage = x.GSTPercentage,
+                Quantity = x.Quantity,
+                ReorderLevel = x.ReorderLevel,
+                ExpiryDate = x.ExpiryDate,
+                Description = x.Description,
+                IsActive = x.IsActive
+            }).ToList();
+
+            return new PagedResult<ProductDto>
+            {
+                Items = productDtos,
+                TotalRecords = result.TotalRecords,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+        }
+
+
         public async Task<ProductDto?> GetByIdAsync(int id)
         {
             var product = await _productRepository.GetByIdAsync(id);
@@ -54,6 +89,7 @@ namespace MedicalShop.Application.Services
                 ProductId = product.ProductId,
                 ProductCode = product.ProductCode,
                 ProductName = product.ProductName,
+                CommodityCode= product.CommodityCode,
                 CategoryId = product.CategoryId,
                 CategoryName = product.Category.CategoryName,
                 Manufacturer = product.Manufacturer,
@@ -84,6 +120,7 @@ namespace MedicalShop.Application.Services
             var product = new Product(
                 dto.ProductCode,
                 dto.ProductName,
+                dto.CommodityCode,
                 dto.CategoryId,
                 dto.PurchasePrice,
                 dto.SellingPrice,

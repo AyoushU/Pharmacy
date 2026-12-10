@@ -12,6 +12,7 @@ namespace MedicalShop.Application.Interfaces
 
         Task<List<InventoryDto>> GetAllStockAsync();
         Task AddStockAsync(
+                
                 int productId,
                 string? batchNumber,
                 DateTime? expiryDate,

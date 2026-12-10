@@ -11,6 +11,10 @@ namespace MedicalShop.Domain.Entities
         public string CustomerCode { get; private set; } = string.Empty;
 
         public string CustomerName { get; private set; } = string.Empty;
+        public string? GSTIN { get; set; }
+        public string? State { get; set; }
+
+        public string? StateCode { get; set; }
 
         public string? Phone { get; private set; }
 

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using MedicalShop.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace MedicalShop.Domain.Entities
 {
 
-    public class StockLedger
+    public class StockLedger 
     {
         public int StockLedgerId { get; private set; }
 
@@ -44,6 +45,7 @@ namespace MedicalShop.Domain.Entities
         string? referenceNumber = null,
         string? remarks = null)
         {
+           
             ProductId = productId;
             Stock = stock;
             TransactionType = transactionType;
