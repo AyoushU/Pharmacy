@@ -15,15 +15,15 @@ namespace MedicalShop.Infrastructure.Persistence.Configurations
 
             builder.HasKey(x => x.ProductId);
 
-            builder.Property(x => x.ProductCode)
-                .HasMaxLength(50)
-                .IsRequired();
+            //builder.Property(x => x.ProductCode)
+            //    .HasMaxLength(50)
+            //    .IsRequired();
 
             builder.Property(x => x.CommodityCode)
                .HasMaxLength(20);
 
-            builder.HasIndex(x => x.ProductCode)
-                .IsUnique();
+            //builder.HasIndex(x => x.ProductCode)
+            //    .IsUnique();
 
             builder.Property(x => x.ProductName)
                 .HasMaxLength(150)
@@ -48,6 +48,8 @@ namespace MedicalShop.Infrastructure.Persistence.Configurations
 
             builder.Property(x => x.Description)
                 .HasMaxLength(500);
+            builder.Property(x => x.Strength)
+    .HasMaxLength(50);
 
             builder.Property(x => x.IsActive)
                 .IsRequired();
@@ -63,6 +65,10 @@ namespace MedicalShop.Infrastructure.Persistence.Configurations
             builder.HasIndex(x => x.ProductName);
 
             builder.HasIndex(x => x.ExpiryDate);
+            builder.HasOne(x => x.BaseUnit)
+    .WithMany()
+    .HasForeignKey(x => x.BaseUnitId)
+    .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

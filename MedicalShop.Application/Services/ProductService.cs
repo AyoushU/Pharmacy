@@ -24,7 +24,7 @@ namespace MedicalShop.Application.Services
             return products.Select(x => new ProductDto
             {
                 ProductId = x.ProductId,
-                ProductCode = x.ProductCode,
+                //ProductCode = x.ProductCode,
                 ProductName = x.ProductName,
                 CommodityCode = x.CommodityCode,
                 CategoryId = x.CategoryId,
@@ -50,7 +50,7 @@ namespace MedicalShop.Application.Services
             var productDtos = result.Products.Select(x => new ProductDto
             {
                 ProductId = x.ProductId,
-                ProductCode = x.ProductCode,
+                //ProductCode = x.ProductCode,
                 ProductName = x.ProductName,
                 CommodityCode = x.CommodityCode,
                 CategoryId = x.CategoryId,
@@ -87,10 +87,11 @@ namespace MedicalShop.Application.Services
             return new ProductDto
             {
                 ProductId = product.ProductId,
-                ProductCode = product.ProductCode,
+               // ProductCode = product.ProductCode,
                 ProductName = product.ProductName,
                 CommodityCode= product.CommodityCode,
                 CategoryId = product.CategoryId,
+                UnitId    = product.BaseUnitId,
                 CategoryName = product.Category.CategoryName,
                 Manufacturer = product.Manufacturer,
                 BatchNumber = product.BatchNumber,
@@ -105,11 +106,92 @@ namespace MedicalShop.Application.Services
             };
         }
 
+        //public async Task<int> CreateAsync(CreateProductDto dto)
+        //{
+        //    var codeExists =
+        //        await _productRepository
+        //            .ProductCodeExistsAsync(dto.ProductCode);
+
+        //    if (codeExists)
+        //    {
+        //        throw new InvalidOperationException(
+        //            "Product code already exists.");
+        //    }
+
+        //    var product = new Product(
+        //        dto.ProductCode,
+        //        dto.ProductName,
+        //        dto.CommodityCode,
+        //        dto.CategoryId,
+        //        dto.BaseUnitId,
+        //        dto.PurchasePrice,
+        //        dto.SellingPrice,
+        //        dto.GSTPercentage,
+        //        dto.Quantity,
+        //        dto.ReorderLevel,
+        //        dto.Manufacturer,
+        //        dto.BatchNumber,
+        //        dto.ExpiryDate,
+        //        dto.Description);
+
+        //    await _productRepository.AddAsync(product);
+        //    product.UnitConversions.Add(new ProductUnitConversion
+        //    {
+        //        UnitId = dto.BaseUnitId,
+        //        ConversionFactor = 1
+        //    });
+
+        //    await _productRepository.SaveChangesAsync();
+
+        //    return product.ProductId;
+        //}
+
+        //public async Task<int> CreateAsync(CreateProductDto dto)
+        //{
+        //    var codeExists =
+        //        await _productRepository
+        //            .ProductCodeExistsAsync(dto.ProductCode);
+
+        //    if (codeExists)
+        //    {
+        //        throw new InvalidOperationException(
+        //            "Product code already exists.");
+        //    }
+
+        //    var product = new Product(
+        //        dto.ProductCode,
+        //        dto.ProductName,
+        //        dto.CommodityCode,
+        //        dto.CategoryId,
+        //        dto.BaseUnitId,
+        //        dto.PurchasePrice,
+        //        dto.SellingPrice,
+        //        dto.GSTPercentage,
+        //        dto.Quantity,
+        //        dto.ReorderLevel,
+        //        dto.Manufacturer,
+        //        dto.BatchNumber,
+        //        dto.ExpiryDate,
+        //        dto.Description);
+
+        //    product.UnitConversions.Add(new ProductUnitConversion
+        //    {
+        //        UnitId = dto.BaseUnitId,
+        //        ConversionFactor = 1
+        //    });
+
+        //    await _productRepository.AddAsync(product);
+
+        //    await _productRepository.SaveChangesAsync();
+
+        //    return product.ProductId;
+        //}
+
         public async Task<int> CreateAsync(CreateProductDto dto)
         {
             var codeExists =
                 await _productRepository
-                    .ProductCodeExistsAsync(dto.ProductCode);
+                    .ProductCodeExistsAsync(dto.ProductId);
 
             if (codeExists)
             {
@@ -118,10 +200,11 @@ namespace MedicalShop.Application.Services
             }
 
             var product = new Product(
-                dto.ProductCode,
+               // dto.ProductId,
                 dto.ProductName,
                 dto.CommodityCode,
                 dto.CategoryId,
+                dto.BaseUnitId,
                 dto.PurchasePrice,
                 dto.SellingPrice,
                 dto.GSTPercentage,
@@ -130,13 +213,54 @@ namespace MedicalShop.Application.Services
                 dto.Manufacturer,
                 dto.BatchNumber,
                 dto.ExpiryDate,
-                dto.Description);
+                dto.Description,
+                dto.Strength
+                );
+
+            // Base unit conversion
+            product.UnitConversions.Add(new ProductUnitConversion
+            {
+                UnitId = dto.BaseUnitId,
+                PackFormat = "1*1",
+                ConversionFactor = 1
+            });
+
+            // Additional packaging conversions
+            foreach (var item in dto.UnitConversions)
+            {
+                if (item.UnitId == dto.BaseUnitId)
+                    continue;
+
+                var factor = CalculateConversionFactor(item.PackFormat);
+
+                product.UnitConversions.Add(new ProductUnitConversion
+                {
+                    UnitId = item.UnitId,
+                    PackFormat = item.PackFormat,
+                    ConversionFactor = factor
+                });
+            }
 
             await _productRepository.AddAsync(product);
 
             await _productRepository.SaveChangesAsync();
 
             return product.ProductId;
+        }
+        private static decimal CalculateConversionFactor(string packFormat)
+        {
+            var parts = packFormat.Split('*');
+
+            if (parts.Length != 2 ||
+                !int.TryParse(parts[0], out int first) ||
+                !int.TryParse(parts[1], out int second) ||
+                first <= 0 || second <= 0)
+            {
+                throw new InvalidOperationException(
+                    "Invalid pack format. Example: 10*10");
+            }
+
+            return first * second;
         }
     }
 }

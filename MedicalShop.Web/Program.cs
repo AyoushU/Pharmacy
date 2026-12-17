@@ -8,6 +8,7 @@ using MedicalShop.Infrastructure.Persistence.unitOfWork;
 using MedicalShop.Infrastructure.Repositories;
 using MedicalShop.Web.Middleware;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -67,6 +68,8 @@ builder.Services.AddScoped<ICustomerPaymentRepository, CustomerPaymentRepository
 builder.Services.AddScoped<ICustomerPaymentService, CustomerPaymentService>();
 builder.Services.AddScoped<IFinancialYearService, FinancialYearService>();
 builder.Services.AddScoped<IFinancialRepository, FinancialRepository>();
+builder.Services.AddScoped<IProductUnitRepository, ProductUnitRepository>();
+builder.Services.AddScoped<IProductUnitService, ProductUnitService>();
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
@@ -101,6 +104,8 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(
         new Microsoft.AspNetCore.Mvc.Authorization.AuthorizeFilter());
+    options.Filters.Add(
+        new AutoValidateAntiforgeryTokenAttribute());
 });
 builder.Services.AddSession();
 

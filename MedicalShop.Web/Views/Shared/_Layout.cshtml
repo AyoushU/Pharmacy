@@ -18,14 +18,15 @@
         <!-- Dashboard CSS should load last -->
         <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
     </head>
-  
-<form id="autoLogoutForm"
-      asp-controller="Account"
-      asp-action="Logout"
-      method="post"
-      class="d-none">
-</form>
+
 <body>
+
+    <form id="autoLogoutForm"
+          asp-controller="Account"
+          asp-action="Logout"
+          method="post"
+          class="d-none">
+    </form>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
@@ -187,6 +188,7 @@
             window.keepAliveUrl = '@Url.Action("KeepAlive", "Account")';
     </script>
     <script src="~/js/inactivity-logout.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

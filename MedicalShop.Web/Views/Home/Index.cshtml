@@ -1,4 +1,5 @@
 ﻿@model MedicalShop.Web.ViewModels.Dashboard.DashboardViewModel
+@inject MedicalShop.Application.Interfaces.IDashboardService _stock
 
 @{
     ViewData["Title"] = "Dashboard";
@@ -11,6 +12,7 @@
         <div>
             <h3>Dashboard</h3>
             <p class="mb-0">Welcome to Medical Shop ERP</p>
+            <div><hi>TotalStock: @_stock.gettotalproduct();</hi></div>
         </div>
 
         <div class="dashboard-date">

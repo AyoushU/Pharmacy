@@ -23,5 +23,8 @@ namespace MedicalShop.Web.ViewModels.Purchases
         public decimal GSTPercentage { get; set; }
 
         public decimal TotalAmount { get; set; }
+        public int PurchaseUnitId { get; set; }
+
+        public decimal ConversionFactor { get; set; } = 1;
     }
 }

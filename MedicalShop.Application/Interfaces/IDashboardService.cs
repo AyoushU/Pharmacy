@@ -8,5 +8,6 @@ namespace MedicalShop.Application.Interfaces
     public interface IDashboardService
     {
         Task<DashboardDto> GetDashboardDataAsync();
+        Task<int> gettotalproduct();
     }
 }

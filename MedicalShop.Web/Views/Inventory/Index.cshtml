@@ -57,7 +57,7 @@
                             foreach (var item in Model)
                             {
                                 <tr>
-                                    <td>@item.ProductCode</td>
+                                    <td>@item.ProductId</td>
                                     <td>@item.ProductName</td>
                                     <td>@(item.BatchNumber ?? "-")</td>
                                     <td>
@@ -121,7 +121,7 @@
                             @foreach (var product in products)
                             {
                                 <option value="@product.ProductId">
-                                    @product.ProductCode - @product.ProductName
+                                    @product.ProductId - @product.ProductName
                                 </option>
                             }
                         </select>

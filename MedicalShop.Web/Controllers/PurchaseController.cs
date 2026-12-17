@@ -58,7 +58,7 @@ namespace MedicalShop.Web.Controllers
                 .Select(x => new SelectListItem
                 {
                     Value = x.ProductId.ToString(),
-                    Text = $"{x.ProductCode} - {x.ProductName}"
+                    Text = $"{x.ProductId} - {x.ProductName}"
                 })
                 .ToList();
         }

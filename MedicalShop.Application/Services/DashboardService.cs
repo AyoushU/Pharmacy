@@ -1,5 +1,6 @@
 ﻿using MedicalShop.Application.DTOs.Dashboard;
 using MedicalShop.Application.Interfaces;
+using MedicalShop.Domain.Entities;
 
 
 namespace MedicalShop.Application.Services
@@ -20,6 +21,12 @@ namespace MedicalShop.Application.Services
                 _stockRepository = stockRepository;
                 _saleRepository = saleRepository;
             }
+
+        public Task<int> gettotalproduct()
+        {
+             var product= _productRepository.GetTotalProductsCountAsync();
+            return product;
+        }
 
             public async Task<DashboardDto> GetDashboardDataAsync()
             {

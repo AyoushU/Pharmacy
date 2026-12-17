@@ -34,7 +34,7 @@ namespace MedicalShop.Infrastructure.Persistence.Repositories
 
             var products = await query
                 .Include(x => x.Category)
-                .OrderBy(x => x.ProductId)
+                .OrderByDescending(x => x.ProductId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
@@ -55,12 +55,12 @@ namespace MedicalShop.Infrastructure.Persistence.Repositories
             await _context.Products.AddAsync(product);
         }
 
-        public async Task<bool> ProductCodeExistsAsync(
-            string productCode)
+        public async Task<bool> ProductCodeExistsAsync(string productCode)
         {
             return await _context.Products
                 .AnyAsync(x =>
-                    x.ProductCode == productCode);
+                    x.ProductName == productCode
+                    );
         }
 
         public async Task SaveChangesAsync()

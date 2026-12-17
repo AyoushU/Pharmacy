@@ -1,5 +1,6 @@
 ﻿using MedicalShop.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace MedicalShop.Web.Controllers
 {
@@ -11,6 +12,7 @@ namespace MedicalShop.Web.Controllers
         {
             _stockService = stockService;
         }
+        [OutputCache(Duration = 100)]
         public async Task<IActionResult> Index()
         {
             var stock = await _stockService.GetAllStockListAsync();

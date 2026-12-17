@@ -7,12 +7,14 @@ namespace MedicalShop.Application.DTOs.Products
 
     public class CreateProductDto
     {
-        public string ProductCode { get; set; } = string.Empty;
+       public string ProductId { get; set; } = string.Empty;
 
         public string ProductName { get; set; } = string.Empty;
         public string CommodityCode { get; set; } = string.Empty;
 
         public int CategoryId { get; set; }
+
+        public int BaseUnitId { get; set; }
 
         public string? Manufacturer { get; set; }
 
@@ -31,5 +33,11 @@ namespace MedicalShop.Application.DTOs.Products
         public DateTime? ExpiryDate { get; set; }
 
         public string? Description { get; set; }
+        public string? Strength { get; set; }
+
+        public List<CreateProductUnitConversionDto> UnitConversions { get; set; }
+            = new();
+
+
     }
 }

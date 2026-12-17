@@ -9,10 +9,10 @@ namespace MedicalShop.Domain.Entities
     public class Product : BaseClass
     {
         public int ProductId { get; private set; }
-
-        public string ProductCode { get; private set; } = string.Empty;
+       
+       // public string ProductCode { get; private set; } = string.Empty;
         public string? CommodityCode { get; set; }
-
+      
         public string ProductName { get; private set; } = string.Empty;
 
         public int CategoryId { get; private set; }
@@ -40,16 +40,24 @@ namespace MedicalShop.Domain.Entities
         public DateTime? ModifiedDate { get; private set; }
 
         public Category Category { get; private set; } = null!;
+        public string? Strength { get; private set; }
+        public int BaseUnitId { get; set; }
+
+       public ProductUnit BaseUnit { get; set; } = null!;
+        public ICollection<ProductUnitConversion> UnitConversions { get; set; }
+    = new List<ProductUnitConversion>();
 
         private Product()
         {
         }
 
         public Product(
-            string productCode,
+           // string productCode,
             string productName,
             string commodityCode,
             int categoryId,
+            
+            int baseUnitId,
             decimal purchasePrice,
             decimal sellingPrice,
             decimal gstPercentage,
@@ -58,12 +66,14 @@ namespace MedicalShop.Domain.Entities
             string? manufacturer = null,
             string? batchNumber = null,
             DateTime? expiryDate = null,
-            string? description = null)
+            string? description = null,
+            string? strength = null)
         {
-            ProductCode = productCode;
+           // ProductCode = productCode;
             ProductName = productName;
             CommodityCode = commodityCode;
             CategoryId = categoryId;
+            BaseUnitId = baseUnitId;
             PurchasePrice = purchasePrice;
             SellingPrice = sellingPrice;
             GSTPercentage = gstPercentage;
@@ -73,16 +83,18 @@ namespace MedicalShop.Domain.Entities
             BatchNumber = batchNumber;
             ExpiryDate = expiryDate;
             Description = description;
+            Strength = strength;
 
             IsActive = true;
             CreatedDate = DateTime.UtcNow;
         }
 
         public void Update(
-            string productCode,
+           // string productCode,
             string productName,
             string commodityCode,
             int categoryId,
+            int baseUnitId,
             decimal purchasePrice,
             decimal sellingPrice,
             decimal gstPercentage,
@@ -91,12 +103,14 @@ namespace MedicalShop.Domain.Entities
             string? manufacturer,
             string? batchNumber,
             DateTime? expiryDate,
-            string? description)
+            string? description,
+             string? strength)
         {
-            ProductCode = productCode;
+           // ProductCode = productCode;
             ProductName = productName;
             CommodityCode= commodityCode;
             CategoryId = categoryId;
+            BaseUnitId= baseUnitId;
             PurchasePrice = purchasePrice;
             SellingPrice = sellingPrice;
             GSTPercentage = gstPercentage;
@@ -106,6 +120,7 @@ namespace MedicalShop.Domain.Entities
             BatchNumber = batchNumber;
             ExpiryDate = expiryDate;
             Description = description;
+            Strength = strength;
 
             ModifiedDate = DateTime.UtcNow;
         }

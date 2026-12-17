@@ -17,7 +17,7 @@ namespace MedicalShop.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.12")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -217,6 +217,9 @@ namespace MedicalShop.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
 
+                    b.Property<int>("BaseUnitId")
+                        .HasColumnType("int");
+
                     b.Property<string>("BatchNumber")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -252,11 +255,6 @@ namespace MedicalShop.Infrastructure.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("ProductCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
                     b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -276,18 +274,75 @@ namespace MedicalShop.Infrastructure.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("Strength")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.HasKey("ProductId");
+
+                    b.HasIndex("BaseUnitId");
 
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("ExpiryDate");
 
-                    b.HasIndex("ProductCode")
-                        .IsUnique();
-
                     b.HasIndex("ProductName");
 
                     b.ToTable("Products", (string)null);
+                });
+
+            modelBuilder.Entity("MedicalShop.Domain.Entities.ProductUnit", b =>
+                {
+                    b.Property<int>("UnitId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UnitId"));
+
+                    b.Property<string>("UnitName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("UnitId");
+
+                    b.HasIndex("UnitName")
+                        .IsUnique();
+
+                    b.ToTable("ProductUnits");
+                });
+
+            modelBuilder.Entity("MedicalShop.Domain.Entities.ProductUnitConversion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("ConversionFactor")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("PackFormat")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UnitId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UnitId");
+
+                    b.HasIndex("ProductId", "UnitId")
+                        .IsUnique();
+
+                    b.ToTable("ProductUnitConversion");
                 });
 
             modelBuilder.Entity("MedicalShop.Domain.Entities.Profile", b =>
@@ -1205,13 +1260,40 @@ namespace MedicalShop.Infrastructure.Migrations
 
             modelBuilder.Entity("MedicalShop.Domain.Entities.Product", b =>
                 {
+                    b.HasOne("MedicalShop.Domain.Entities.ProductUnit", "BaseUnit")
+                        .WithMany()
+                        .HasForeignKey("BaseUnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("MedicalShop.Domain.Entities.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.Navigation("BaseUnit");
+
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("MedicalShop.Domain.Entities.ProductUnitConversion", b =>
+                {
+                    b.HasOne("MedicalShop.Domain.Entities.Product", "Product")
+                        .WithMany("UnitConversions")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MedicalShop.Domain.Entities.ProductUnit", "Unit")
+                        .WithMany()
+                        .HasForeignKey("UnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Unit");
                 });
 
             modelBuilder.Entity("MedicalShop.Domain.Entities.Purchase", b =>
@@ -1467,6 +1549,11 @@ namespace MedicalShop.Infrastructure.Migrations
             modelBuilder.Entity("MedicalShop.Domain.Entities.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("MedicalShop.Domain.Entities.Product", b =>
+                {
+                    b.Navigation("UnitConversions");
                 });
 
             modelBuilder.Entity("MedicalShop.Domain.Entities.Purchase", b =>

@@ -29,7 +29,7 @@ namespace MedicalShop.Application.Services
             {
                 StockId = stock.StockId,
                 ProductId = stock.ProductId,
-                ProductCode = stock.Product.ProductCode,
+               // ProductCode = stock.Product.ProductCode,
                 ProductName = stock.Product.ProductName,
                 BatchNumber = stock.BatchNumber,
                 ExpiryDate = stock.ExpiryDate,

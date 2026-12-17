@@ -35,6 +35,8 @@ namespace MedicalShop.Infrastructure.Persistence.Context
         public DbSet<SaleReturnRefund> SaleReturnRefunds { get; set; }
         public DbSet<CustomerPayment> CustomerPayments { get; set; }
         public DbSet<FinancialYear> FinancialYears { get; set; }
+        public  DbSet<ProductUnit> ProductUnits { get; set; }
+        public DbSet<ProductUnitConversion> ProductUnitConversion { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
